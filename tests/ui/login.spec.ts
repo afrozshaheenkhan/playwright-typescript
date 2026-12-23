@@ -1,5 +1,5 @@
 import { test, expect } from '../../src/fixtures/base.fixture';
-import { environment, getRequiredCredentials, hasTestCredentials } from '../../src/config/environment';
+import { getRequiredCredentials, hasTestCredentials } from '../../src/config/environment';
 
 test.describe('OrangeHRM | Login', () => {
   test('@smoke should log in with configured demo credentials', async ({ loginPage, page }) => {
