@@ -73,6 +73,13 @@ Optional repository variables:
 - `API_BASE_URL`
 - `API_SMOKE_PATH`
 
+## Engineering documentation
+
+- [Agent instructions](AGENTS.md)
+- [Architecture overview](docs/architecture.md)
+- [Design guidelines](docs/design.md)
+- [Architecture decision records](docs/decisions/README.md)
+
 ## Architecture rules
 
 - Keep business assertions in test specs.
