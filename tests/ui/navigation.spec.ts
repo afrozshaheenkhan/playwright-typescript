@@ -12,12 +12,14 @@ test.describe('OrangeHRM | Main navigation', () => {
   test('@regression should navigate to Admin', async ({ dashboardPage, adminPage, page }) => {
     await dashboardPage.sidebar.openAdmin();
     await expect(adminPage.heading).toBeVisible();
-    await expect(page).toHaveURL(/\/admin\/viewSystemUsers(?:\?.*)?$/);
+    // OrangeHRM routes Admin navigation to the System Users listing.
+    await expect(page).toHaveURL(/\/web\/index\.php\/admin\/viewSystemUsers(?:\?.*)?$/);
   });
 
   test('@regression should navigate to PIM', async ({ dashboardPage, pimPage, page }) => {
     await dashboardPage.sidebar.openPim();
     await expect(pimPage.heading).toBeVisible();
-    await expect(page).toHaveURL(/\/pim\/viewEmployeeList(?:\?.*)?$/);
+    // OrangeHRM routes PIM navigation to the Employee List.
+    await expect(page).toHaveURL(/\/web\/index\.php\/pim\/viewEmployeeList(?:\?.*)?$/);
   });
 });
