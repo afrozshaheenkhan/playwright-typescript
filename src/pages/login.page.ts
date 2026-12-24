@@ -24,6 +24,13 @@ export class LoginPage extends BasePage {
   async login(username: string, password: string): Promise<void> {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
-    await this.loginButton.click();
+
+    // Synchronize with the post-authentication route so the next UI action
+    // cannot overlap the still-running /auth/validate navigation.
+    await Promise.all([
+      this.page.waitForURL(/\/web\/index\.php\/dashboard\/index(?:\?.*)?$/),
+      this.loginButton.click()
+    ]);
+    await this.page.getByRole('heading', { name: 'Dashboard', exact: true }).waitFor({ state: 'visible' });
   }
 }
