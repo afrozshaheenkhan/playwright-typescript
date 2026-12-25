@@ -73,6 +73,18 @@ Optional repository variables:
 - `API_BASE_URL`
 - `API_SMOKE_PATH`
 
+## Engineering documentation
+
+- [Agent instructions](AGENTS.md)
+- [Architecture overview](docs/architecture.md)
+- [Design guidelines](docs/design.md)
+- [Architecture decision records](docs/decisions/README.md)
+- [Test strategy](docs/test-strategy.md)
+- [Test data strategy](docs/test-data-strategy.md)
+- [CI/CD guide](docs/ci-cd.md)
+- [Quality metrics](docs/quality-metrics.md)
+- [Contribution guide](CONTRIBUTING.md)
+
 ## Architecture rules
 
 - Keep business assertions in test specs.
