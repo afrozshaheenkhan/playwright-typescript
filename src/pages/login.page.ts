@@ -7,6 +7,7 @@ export class LoginPage extends BasePage {
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
   readonly errorMessage: Locator;
+  readonly dashboardHeading: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -14,6 +15,7 @@ export class LoginPage extends BasePage {
     this.passwordInput = page.getByPlaceholder('Password');
     this.loginButton = page.getByRole('button', { name: 'Login' });
     this.errorMessage = page.getByText('Invalid credentials', { exact: true });
+    this.dashboardHeading = page.getByRole('heading', { name: 'Dashboard', exact: true });
   }
 
   async open(): Promise<void> {
@@ -24,13 +26,14 @@ export class LoginPage extends BasePage {
   async login(username: string, password: string): Promise<void> {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
+    await this.loginButton.click();
 
-    // Synchronize with the post-authentication route so the next UI action
-    // cannot overlap the still-running /auth/validate navigation.
-    await Promise.all([
-      this.page.waitForURL(/\/web\/index\.php\/dashboard\/index(?:\?.*)?$/),
-      this.loginButton.click()
+    // Login is a shared action for both positive and negative scenarios.
+    // Wait for either valid-login landing content or the invalid-credentials
+    // feedback; do not assume every submission navigates to the dashboard.
+    await Promise.race([
+      this.dashboardHeading.waitFor({ state: 'visible' }),
+      this.errorMessage.waitFor({ state: 'visible' })
     ]);
-    await this.page.getByRole('heading', { name: 'Dashboard', exact: true }).waitFor({ state: 'visible' });
   }
 }
